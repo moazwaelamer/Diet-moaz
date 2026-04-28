@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة معاذ | 110 → 85 كيلو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3a;
+    --gold: #f5c842;
+    --orange: #ff6b35;
+    --blue: #4fc3f7;
+    --green: #69f0ae;
+    --red: #ff5252;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+  }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Cairo’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* Background grid */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(245,200,66,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(245,200,66,0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 20px;
+position: relative;
+z-index: 1;
+}
+
+/* HERO */
+.hero {
+text-align: center;
+padding: 50px 20px 30px;
+position: relative;
+}
+
+.hero-label {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 13px;
+letter-spacing: 6px;
+color: var(–gold);
+margin-bottom: 16px;
+opacity: 0.8;
+}
+
+.hero-title {
+font-size: clamp(2rem, 6vw, 3.5rem);
+font-weight: 900;
+line-height: 1.1;
+background: linear-gradient(135deg, #f5c842, #ff6b35);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+margin-bottom: 8px;
+}
+
+.hero-sub {
+color: var(–muted);
+font-size: 15px;
+margin-bottom: 40px;
+}
+
+/* STATS ROW */
+.stats-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 12px;
+margin-bottom: 40px;
+}
+
+.stat-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+text-align: center;
+position: relative;
+overflow: hidden;
+transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+
+.stat-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+}
+.stat-card.gold::before { background: var(–gold); }
+.stat-card.orange::before { background: var(–orange); }
+.stat-card.blue::before { background: var(–blue); }
+.stat-card.green::before { background: var(–green); }
+.stat-card.red::before { background: var(–red); }
+
+.stat-label { font-size: 11px; color: var(–muted); margin-bottom: 6px; letter-spacing: 1px; }
+.stat-value { font-size: 28px; font-weight: 900; }
+.stat-value.gold { color: var(–gold); }
+.stat-value.orange { color: var(–orange); }
+.stat-value.blue { color: var(–blue); }
+.stat-value.green { color: var(–green); }
+.stat-value.red { color: var(–red); }
+.stat-unit { font-size: 12px; color: var(–muted); margin-top: 2px; }
+
+/* SECTION TITLE */
+.section-title {
+font-size: 11px;
+letter-spacing: 5px;
+color: var(–gold);
+font-family: ‘Bebas Neue’, sans-serif;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.section-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+
+/* CYCLE CARD */
+.cycle-block {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+margin-bottom: 24px;
+overflow: hidden;
+}
+
+.cycle-header {
+padding: 20px 24px;
+display: flex;
+align-items: center;
+gap: 16px;
+border-bottom: 1px solid var(–border);
+}
+
+.cycle-badge {
+width: 50px;
+height: 50px;
+border-radius: 14px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+.badge-gold { background: rgba(245,200,66,0.15); border: 1px solid rgba(245,200,66,0.3); }
+.badge-orange { background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.3); }
+.badge-blue { background: rgba(79,195,247,0.15); border: 1px solid rgba(79,195,247,0.3); }
+.badge-free { background: rgba(105,240,174,0.15); border: 1px solid rgba(105,240,174,0.3); }
+
+.cycle-info h3 { font-size: 18px; font-weight: 700; }
+.cycle-info p { font-size: 13px; color: var(–muted); margin-top: 2px; }
+
+.cycle-macros {
+display: flex;
+gap: 24px;
+margin-right: auto;
+flex-wrap: wrap;
+}
+
+.macro-item { text-align: center; }
+.macro-num { font-size: 20px; font-weight: 800; }
+.macro-lbl { font-size: 10px; color: var(–muted); letter-spacing: 1px; }
+
+.macro-kcal { color: var(–gold); }
+.macro-carb { color: var(–orange); }
+.macro-prot { color: var(–blue); }
+.macro-fat { color: #ce93d8; }
+
+/* MEALS TABLE */
+.meals-grid {
+padding: 20px 24px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.meal-row {
+display: grid;
+grid-template-columns: 90px 1fr auto;
+gap: 12px;
+align-items: start;
+padding: 14px 16px;
+background: var(–surface);
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,0.04);
+}
+
+.meal-time {
+font-size: 12px;
+font-weight: 700;
+color: var(–gold);
+letter-spacing: 0.5px;
+}
+.meal-sub-time { font-size: 10px; color: var(–muted); margin-top: 2px; }
+
+.meal-content { font-size: 13px; line-height: 1.7; }
+.meal-content .food-item { display: block; }
+
+.meal-kcal {
+font-size: 13px;
+font-weight: 700;
+color: var(–gold);
+white-space: nowrap;
+text-align: left;
+}
+.meal-kcal small { display: block; font-size: 10px; color: var(–muted); font-weight: 400; }
+
+/* CARDIO BLOCK */
+.cardio-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 12px;
+margin-bottom: 40px;
+}
+
+.cardio-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 18px;
+display: flex;
+gap: 14px;
+align-items: center;
+}
+
+.cardio-icon {
+width: 44px;
+height: 44px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+flex-shrink: 0;
+}
+
+.cardio-details h4 { font-size: 14px; font-weight: 700; }
+.cardio-details p { font-size: 12px; color: var(–muted); margin-top: 4px; line-height: 1.5; }
+
+/* TIMELINE */
+.timeline {
+position: relative;
+padding-right: 30px;
+}
+.timeline::before {
+content: ‘’;
+position: absolute;
+right: 10px;
+top: 0; bottom: 0;
+width: 2px;
+background: var(–border);
+}
+
+.timeline-item {
+position: relative;
+margin-bottom: 24px;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+}
+.timeline-item::before {
+content: ‘’;
+position: absolute;
+right: -26px;
+top: 22px;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: var(–gold);
+border: 2px solid var(–bg);
+}
+
+.timeline-month {
+font-size: 11px;
+letter-spacing: 3px;
+color: var(–gold);
+margin-bottom: 10px;
+font-family: ‘Bebas Neue’, sans-serif;
+}
+
+.timeline-stats {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+margin-bottom: 10px;
+}
+
+.t-stat { }
+.t-stat-val { font-size: 22px; font-weight: 800; }
+.t-stat-lbl { font-size: 11px; color: var(–muted); }
+
+.progress-bar-wrap {
+height: 6px;
+background: var(–border);
+border-radius: 10px;
+margin-top: 10px;
+overflow: hidden;
+}
+.progress-bar {
+height: 100%;
+border-radius: 10px;
+background: linear-gradient(90deg, var(–gold), var(–orange));
+transition: width 1s ease;
+}
+
+/* FREE MEAL */
+.free-meal-section {
+background: linear-gradient(135deg, rgba(105,240,174,0.08), rgba(79,195,247,0.08));
+border: 1px solid rgba(105,240,174,0.2);
+border-radius: 20px;
+padding: 28px;
+margin-bottom: 40px;
+}
+
+.free-meal-title {
+font-size: 20px;
+font-weight: 800;
+color: var(–green);
+margin-bottom: 6px;
+}
+
+.free-meal-rule {
+color: var(–muted);
+font-size: 14px;
+margin-bottom: 20px;
+}
+
+.outside-options {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 12px;
+}
+
+.outside-card {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 14px;
+padding: 16px;
+}
+.outside-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.outside-card ul { list-style: none; }
+.outside-card li { font-size: 13px; color: var(–muted); padding: 3px 0; }
+.outside-card li::before { content: ’✓ ’; color: var(–green); }
+
+/* WARNING */
+.warning-box {
+background: rgba(255,82,82,0.08);
+border: 1px solid rgba(255,82,82,0.25);
+border-radius: 16px;
+padding: 20px;
+margin-bottom: 30px;
+display: flex;
+gap: 14px;
+align-items: flex-start;
+}
+.warning-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.warning-text h4 { color: var(–red); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.warning-text p { color: var(–muted); font-size: 13px; line-height: 1.6; }
+
+/* SUPPLEMENTS */
+.supp-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 12px;
+margin-bottom: 40px;
+}
+
+.supp-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 16px;
+text-align: center;
+}
+.supp-emoji { font-size: 28px; margin-bottom: 8px; }
+.supp-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.supp-dose { font-size: 12px; color: var(–muted); }
+
+/* FOOTER */
+.footer {
+text-align: center;
+padding: 40px 20px;
+color: var(–muted);
+font-size: 12px;
+border-top: 1px solid var(–border);
+margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+.meal-row { grid-template-columns: 1fr; }
+.cycle-macros { gap: 12px; }
+.cycle-header { flex-wrap: wrap; }
+}
+
+/* Animations */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+animation: fadeUp 0.6s ease forwards;
+}
+
+.fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-up-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-up-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-up-4 { animation-delay: 0.4s; opacity: 0; }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+
+  <div class="hero fade-up fade-up-1">
+    <div class="hero-label">TRANSFORMATION PLAN · MOAZ · 2026</div>
+    <div class="hero-title">110 كيلو → 85 كيلو</div>
+    <div class="hero-sub">خطة 16 أسبوع مبنية على بيانات الـ InBody بتاعتك</div>
+  </div>
+
+  <!-- CURRENT STATS -->
+
+  <div class="section-title fade-up fade-up-2">📊 أرقامك الحالية — InBody 28/04/2026</div>
+  <div class="stats-row fade-up fade-up-2">
+    <div class="stat-card orange">
+      <div class="stat-label">الوزن الحالي</div>
+      <div class="stat-value orange">110.6</div>
+      <div class="stat-unit">كيلوجرام</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">دهون الجسم</div>
+      <div class="stat-value red">37.6</div>
+      <div class="stat-unit">كيلو دهون</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">العضلات SMM</div>
+      <div class="stat-value blue">41.7</div>
+      <div class="stat-unit">كيلو عضل ✅</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">نسبة الدهون PBF</div>
+      <div class="stat-value red">34%</div>
+      <div class="stat-unit">الطبيعي أقل من 20%</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Visceral Fat</div>
+      <div class="stat-value red">17</div>
+      <div class="stat-unit">خطر — الحد الآمن 10</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">InBody Score</div>
+      <div class="stat-value gold">70</div>
+      <div class="stat-unit">/ 100 نقطة</div>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+
+  <div class="warning-box fade-up fade-up-3">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-text">
+      <h4>الدهون الحشوية خطر حقيقي</h4>
+      <p>Visceral Fat Level 17 معناها دهون متراكمة حول أعضاءك الداخلية — قلب، كبد، بنكرياس. ده أهم سبب تلتزم بالخطة. الخبر الكويس: أول حاجة بتتحرق لما بتتبعت نظام صح هي الدهون الحشوية.</p>
+    </div>
+  </div>
+
+  <!-- CYCLE EXPLANATION -->
+
+  <div class="section-title fade-up fade-up-3">🔄 دورة الـ 10 أيام — Carb Cycling</div>
+
+  <!-- DAY 1: HIGH CARB -->
+
+  <div class="cycle-block fade-up fade-up-3">
+    <div class="cycle-header">
+      <div class="cycle-badge badge-gold">🟡</div>
+      <div class="cycle-info">
+        <h3>يوم 1 — High Carb Day</h3>
+        <p>مرة واحدة كل 10 أيام | يوم إعادة التغذية</p>
+      </div>
+      <div class="cycle-macros">
+        <div class="macro-item"><div class="macro-num macro-kcal">2300</div><div class="macro-lbl">KCAL</div></div>
+        <div class="macro-item"><div class="macro-num macro-carb">290g</div><div class="macro-lbl">CARB</div></div>
+        <div class="macro-item"><div class="macro-num macro-prot">200g</div><div class="macro-lbl">PROT</div></div>
+        <div class="macro-item"><div class="macro-num macro-fat">35g</div><div class="macro-lbl">FAT</div></div>
+      </div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-row">
+        <div><div class="meal-time">🌅 الفطار</div><div class="meal-sub-time">7:00 - 8:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🥚 3 بيض كامل مسلوق أو سكرامبل بدون زيت</span>
+          <span class="food-item">🧀 100g جبن قريش (cottage cheese)</span>
+          <span class="food-item">🌿 شراب Imtenan (بقدونس + كرفس)</span>
+        </div>
+        <div class="meal-kcal">~420 kcal<small>كارب: 8g | بروتين: 42g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">☀️ سناك</div><div class="meal-sub-time">10:00 - 11:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍉 200g بطيخ</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~60 kcal<small>كارب: 14g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🍽️ الغداء</div><div class="meal-sub-time">1:00 - 2:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍚 250g أرز مسلوق (وزن مطبوخ)</span>
+          <span class="food-item">🍗 150g صدر فراخ مشوي أو مسلوق</span>
+          <span class="food-item">🥗 سلطة خضراء كبيرة بدون زيت</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~650 kcal<small>كارب: 110g | بروتين: 50g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌆 عشاء</div><div class="meal-sub-time">5:00 - 6:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍚 250g أرز مسلوق</span>
+          <span class="food-item">🍗 200g صدر فراخ</span>
+          <span class="food-item">🥦 خضار مطبوخ على البخار (كوسة، جزر، فاصوليا)</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~750 kcal<small>كارب: 110g | بروتين: 65g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌙 آخر وجبة</div><div class="meal-sub-time">8:00 - 9:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍚 200g أرز مسلوق</span>
+          <span class="food-item">🐟 علبة تونة في ماء (140g مصفاة)</span>
+          <span class="food-item">🥚 2 بياض بيض</span>
+          <span class="food-item">🥗 سلطة بلدي</span>
+        </div>
+        <div class="meal-kcal">~420 kcal<small>كارب: 58g | بروتين: 43g</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAYS 2-5: MEDIUM CARB -->
+
+  <div class="cycle-block fade-up fade-up-3">
+    <div class="cycle-header">
+      <div class="cycle-badge badge-orange">🟠</div>
+      <div class="cycle-info">
+        <h3>أيام 2–5 — Medium Carb Days</h3>
+        <p>4 أيام كل دورة | المرحلة المعتدلة</p>
+      </div>
+      <div class="cycle-macros">
+        <div class="macro-item"><div class="macro-num macro-kcal">1800</div><div class="macro-lbl">KCAL</div></div>
+        <div class="macro-item"><div class="macro-num macro-carb">190g</div><div class="macro-lbl">CARB</div></div>
+        <div class="macro-item"><div class="macro-num macro-prot">200g</div><div class="macro-lbl">PROT</div></div>
+        <div class="macro-item"><div class="macro-num macro-fat">35g</div><div class="macro-lbl">FAT</div></div>
+      </div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-row">
+        <div><div class="meal-time">🌅 الفطار</div><div class="meal-sub-time">7:00 - 8:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🥔 150g بطاطس مسلوقة (مش مقلية)</span>
+          <span class="food-item">🥚 2 بيضة كاملة</span>
+          <span class="food-item">🧀 100g جبن قريش</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~420 kcal<small>كارب: 42g | بروتين: 38g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">☀️ سناك</div><div class="meal-sub-time">10:30</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍉 300g بطيخ (أو تفاحة متوسطة)</span>
+        </div>
+        <div class="meal-kcal">~90 kcal<small>كارب: 22g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🍽️ الغداء</div><div class="meal-sub-time">1:00 - 2:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍚 200g أرز مسلوق</span>
+          <span class="food-item">🍗 150g صدر فراخ</span>
+          <span class="food-item">🥦 خضار مطبوخ + سلطة</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~540 kcal<small>كارب: 80g | بروتين: 50g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌆 عشاء</div><div class="meal-sub-time">5:00 - 6:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍚 200g أرز مسلوق</span>
+          <span class="food-item">🍗 150g صدر فراخ</span>
+          <span class="food-item">🥗 سلطة + ليمون</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~540 kcal<small>كارب: 80g | بروتين: 50g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌙 آخر وجبة</div><div class="meal-sub-time">8:00 - 9:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🥔 100g بطاطس مسلوقة</span>
+          <span class="food-item">🥚 2 بيض كامل</span>
+          <span class="food-item">🧀 100g جبن قريش</span>
+          <span class="food-item">🥒 خيار</span>
+        </div>
+        <div class="meal-kcal">~210 kcal<small>كارب: 20g | بروتين: 22g</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAYS 6-10: LOW CARB -->
+
+  <div class="cycle-block fade-up fade-up-3">
+    <div class="cycle-header">
+      <div class="cycle-badge badge-blue">🔵</div>
+      <div class="cycle-info">
+        <h3>أيام 6–10 — Low Carb Days</h3>
+        <p>5 أيام كل دورة | أقوى مرحلة لحرق الدهون</p>
+      </div>
+      <div class="cycle-macros">
+        <div class="macro-item"><div class="macro-num macro-kcal">1500</div><div class="macro-lbl">KCAL</div></div>
+        <div class="macro-item"><div class="macro-num macro-carb">80g</div><div class="macro-lbl">CARB</div></div>
+        <div class="macro-item"><div class="macro-num macro-prot">210g</div><div class="macro-lbl">PROT</div></div>
+        <div class="macro-item"><div class="macro-num macro-fat">35g</div><div class="macro-lbl">FAT</div></div>
+      </div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-row">
+        <div><div class="meal-time">🌅 الفطار</div><div class="meal-sub-time">7:00 - 8:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🥚 3 بيض كامل</span>
+          <span class="food-item">🧀 100g جبن قريش</span>
+          <span class="food-item">🥒 خيار أو 100g بطيخ</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~320 kcal<small>كارب: 8g | بروتين: 42g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🍽️ غداء</div><div class="meal-sub-time">1:00 - 2:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍗 150g صدر فراخ مشوي</span>
+          <span class="food-item">🥔 100g بطاطس مسلوقة</span>
+          <span class="food-item">🥗 سلطة مشكلة + ليمون أو خل</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~380 kcal<small>كارب: 36g | بروتين: 50g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌆 عشاء</div><div class="meal-sub-time">5:00 - 6:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🍗 150g صدر فراخ مشوي</span>
+          <span class="food-item">🥔 100g بطاطس مسلوقة</span>
+          <span class="food-item">🥦 خضار مطبوخة على البخار</span>
+          <span class="food-item">🌿 شراب Imtenan</span>
+        </div>
+        <div class="meal-kcal">~380 kcal<small>كارب: 36g | بروتين: 50g</small></div>
+      </div>
+      <div class="meal-row">
+        <div><div class="meal-time">🌙 آخر وجبة</div><div class="meal-sub-time">8:00 - 9:00</div></div>
+        <div class="meal-content">
+          <span class="food-item">🥚 2 بيض كامل</span>
+          <span class="food-item">🧀 100g جبن قريش</span>
+          <span class="food-item">🥗 سلطة خضرا + ليمون أو خل</span>
+        </div>
+        <div class="meal-kcal">~200 kcal<small>كارب: 6g | بروتين: 28g</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDIO -->
+
+  <div class="section-title">🏃 الكارديو — التريدميل</div>
+  <div class="cardio-grid fade-up fade-up-3">
+    <div class="cardio-card">
+      <div class="cardio-icon badge-gold">🟡</div>
+      <div class="cardio-details">
+        <h4>يوم 1 (High Carb)</h4>
+        <p>⏱ 30 دقيقة<br>🏃 سرعة 5.5<br>⛰ ارتفاع 8</p>
+      </div>
+    </div>
+    <div class="cardio-card">
+      <div class="cardio-icon badge-orange">🟠</div>
+      <div class="cardio-details">
+        <h4>أيام 2–5 (Medium)</h4>
+        <p>⏱ 35 دقيقة<br>🏃 سرعة 6<br>⛰ ارتفاع 10</p>
+      </div>
+    </div>
+    <div class="cardio-card">
+      <div class="cardio-icon badge-blue">🔵</div>
+      <div class="cardio-details">
+        <h4>أيام 6–10 (Low)</h4>
+        <p>⏱ 35 دقيقة<br>🏃 سرعة 6<br>⛰ ارتفاع 12</p>
+      </div>
+    </div>
+    <div class="cardio-card">
+      <div class="cardio-icon" style="background:rgba(105,240,174,0.15); border:1px solid rgba(105,240,174,0.3)">💪</div>
+      <div class="cardio-details">
+        <h4>التمرين بالأثقال</h4>
+        <p>3–4 أيام أسبوعياً<br>منفصلة عن الكارديو<br>أو بعده مباشرة</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE MEAL -->
+
+  <div class="free-meal-section fade-up fade-up-4">
+    <div class="free-meal-title">🍕 الـ Free Meal — إمتى وإزاي؟</div>
+    <div class="free-meal-rule">
+      مرة واحدة كل 10 أيام فقط ← في يوم الـ High Carb (اليوم 1) في وجبة الغداء بس.<br>
+      ⚡ الزيادة المسموحة: 400–500 kcal فوق الأكل العادي — مش يوم شيت كامل!
+    </div>
+    <div class="outside-options">
+      <div class="outside-card">
+        <h4>🍗 فراخ مشوية (برا)</h4>
+        <ul>
+          <li>فراخ مشوية (مش مقلية)</li>
+          <li>شاورما فراخ بدون صوص</li>
+          <li>صدر فراخ في أي مطعم</li>
+          <li>كباب فراخ بدون خبز</li>
+        </ul>
+      </div>
+      <div class="outside-card">
+        <h4>🥗 سلطات وخضار</h4>
+        <ul>
+          <li>سلطة كبيرة بدون ميونيز</li>
+          <li>تبولة (كميات معقولة)</li>
+          <li>سلطة بلدي عادية</li>
+          <li>خضار مشوية</li>
+        </ul>
+      </div>
+      <div class="outside-card">
+        <h4>🍕 يوم الفري ميل</h4>
+        <ul>
+          <li>بيتزا (قطعة أو اتنين)</li>
+          <li>برجر (بدون أكتر من واحد)</li>
+          <li>مكرونة بولونيز</li>
+          <li>أرز صيني بالفراخ</li>
+        </ul>
+      </div>
+      <div class="outside-card">
+        <h4>🚫 ممنوع دايماً</h4>
+        <ul>
+          <li style="color:#ff5252">مشروبات غازية</li>
+          <li style="color:#ff5252">عصاير بالسكر</li>
+          <li style="color:#ff5252">حلويات وكيك</li>
+          <li style="color:#ff5252">وجبات مقلية كتير</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS TIMELINE -->
+
+  <div class="section-title">📈 الأرقام المتوقعة — كل شهر</div>
+  <div class="timeline fade-up fade-up-4">
+
+```
+<div class="timeline-item">
+  <div class="timeline-month">🟠 الآن — نقطة الانطلاق</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--orange)">110.6</div><div class="t-stat-lbl">كيلو وزن</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--red)">37.6</div><div class="t-stat-lbl">كيلو دهون</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--blue)">41.7</div><div class="t-stat-lbl">كيلو عضل</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--red)">34%</div><div class="t-stat-lbl">دهون %</div></div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-month">📅 الشهر الأول — مايو 2026</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--gold)">104–106</div><div class="t-stat-lbl">كيلو متوقع</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--orange)">32–33</div><div class="t-stat-lbl">دهون متوقعة %</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">−5 كيلو</div><div class="t-stat-lbl">خسارة وزن</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">الأسبوع الأول الوزن بينزل بسرعة (ماء + جليكوجين) — متنخدعش بالرقم الكبير.</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:20%"></div></div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-month">📅 الشهر الثاني — يونيو 2026</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--gold)">99–102</div><div class="t-stat-lbl">كيلو متوقع</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--orange)">30–31</div><div class="t-stat-lbl">دهون متوقعة %</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">−4 كيلو</div><div class="t-stat-lbl">خسارة الشهر</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">هتبدأ تحس بفرق واضح في الملابس. الـ Visceral Fat هيبدأ ينزل.</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:40%"></div></div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-month">📅 الشهر الثالث — يوليو 2026</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--gold)">95–98</div><div class="t-stat-lbl">كيلو متوقع</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--orange)">28–29</div><div class="t-stat-lbl">دهون متوقعة %</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">−4 كيلو</div><div class="t-stat-lbl">خسارة الشهر</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">مرحلة هامة — اعمل InBody جديد وعدّل الخطة لو محتاج.</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:60%"></div></div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-month">📅 الشهر الرابع — أغسطس 2026</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--gold)">91–94</div><div class="t-stat-lbl">كيلو متوقع</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--orange)">26–27</div><div class="t-stat-lbl">دهون متوقعة %</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">−3 كيلو</div><div class="t-stat-lbl">خسارة الشهر</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">الوزن بيتبطأ وده طبيعي — الجسم بيتأقلم. ارفع الكارديو شوية.</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:75%"></div></div>
+</div>
+
+<div class="timeline-item" style="border-color:rgba(105,240,174,0.3)">
+  <div class="timeline-month" style="color:var(--green)">🎯 الهدف — سبتمبر/أكتوبر 2026</div>
+  <div class="timeline-stats">
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">85–88</div><div class="t-stat-lbl">كيلو هدف</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">22–24</div><div class="t-stat-lbl">دهون %</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--green)">−25 كيلو</div><div class="t-stat-lbl">إجمالي الخسارة</div></div>
+    <div class="t-stat"><div class="t-stat-val" style="color:var(--blue)">41+</div><div class="t-stat-lbl">عضلات محفوظة</div></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">✅ InBody Score المتوقع: 78–82 | الـ Visceral Fat المتوقع: 9–11</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%"></div></div>
+</div>
+```
+
+  </div>
+
+  <!-- SUPPLEMENTS -->
+
+  <div class="section-title" style="margin-top:40px">💊 مكملات مفيدة (مش إلزامية)</div>
+  <div class="supp-grid fade-up fade-up-4">
+    <div class="supp-card">
+      <div class="supp-emoji">🥛</div>
+      <div class="supp-name">Whey Protein</div>
+      <div class="supp-dose">1 scoop بعد التمرين<br>لو البروتين من الأكل مش كفاية</div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-emoji">☕</div>
+      <div class="supp-name">Creatine</div>
+      <div class="supp-dose">5g يومياً<br>للحفاظ على العضلات</div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-emoji">🌿</div>
+      <div class="supp-name">Omega-3</div>
+      <div class="supp-dose">2–3g يومياً<br>لصحة القلب والالتهابات</div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-emoji">☀️</div>
+      <div class="supp-name">Vitamin D3</div>
+      <div class="supp-dose">2000–4000 IU يومياً<br>مهم للهرمونات</div>
+    </div>
+    <div class="supp-card">
+      <div class="supp-emoji">🧂</div>
+      <div class="supp-name">Magnesium</div>
+      <div class="supp-dose">400mg قبل النوم<br>للنوم والتعافي</div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+
+  <div class="section-title">📋 قواعد لازم تتذكرها</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:40px" class="fade-up fade-up-4">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">💧</div>
+      <div style="font-weight:700;margin-bottom:4px">المياه</div>
+      <div style="color:var(--muted);font-size:13px">5–6 لتر يومياً. ابدأ يومك بكوبين ماء قبل ما تاكل حاجة</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">⚖️</div>
+      <div style="font-weight:700;margin-bottom:4px">الوزن</div>
+      <div style="color:var(--muted);font-size:13px">اتوزن مرة أسبوعياً فقط — الصبح قبل الأكل وبعد الحمام</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">😴</div>
+      <div style="font-weight:700;margin-bottom:4px">النوم</div>
+      <div style="color:var(--muted);font-size:13px">7–8 ساعات إلزامية. قلة النوم = رفع هرمون الكورتيزول = تخزين دهون</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">🍳</div>
+      <div style="font-weight:700;margin-bottom:4px">الطبخ</div>
+      <div style="color:var(--muted);font-size:13px">شواء، سلق، بخار فقط. زيت زيتون لو محتاج — ملعقة صغيرة بس</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">📊</div>
+      <div style="font-weight:700;margin-bottom:4px">InBody</div>
+      <div style="color:var(--muted);font-size:13px">اعمل InBody كل شهرين عشان تعدّل الخطة على حسب التغيير الحقيقي</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div style="font-size:24px;margin-bottom:8px">🧠</div>
+      <div style="font-weight:700;margin-bottom:4px">الصبر</div>
+      <div style="color:var(--muted);font-size:13px">الوزن مش بيبقى ثابت. Plateau طبيعي. استمر 2 أسبوع قبل ما تغير حاجة</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>📌 خطة مبنية على InBody 28/04/2026 | معاذ — 20 سنة | 176cm</p>
+    <p style="margin-top:8px">⚠️ استشر دكتور أو أخصائي تغذية قبل ما تبدأ أي نظام غذائي جديد</p>
+  </div>
+
+</div>
+
+</body>
+</html>
